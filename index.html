@@ -1312,7 +1312,7 @@
               <div class="d-pdf-filename" id="dPdfName"></div>
             </div>
           </div>
-          <a class="d-pdf-dl-btn" id="dPdfDownload" href="#" target="_blank" rel="noopener noreferrer" download>Tải bài .pdf ↓</a>
+          <a class="d-pdf-dl-btn" id="dPdfDownload" href="/#tong-ket" aria-disabled="true" target="_blank" rel="noopener noreferrer" download>Tải bài .pdf ↓</a>
         </div>
 
         <div class="d-role-box">
@@ -2190,6 +2190,7 @@
       document.getElementById("dPdfName").textContent = item.pdf;
       const dlBtn = document.getElementById("dPdfDownload");
       dlBtn.href = url;
+      dlBtn.removeAttribute("aria-disabled");
       dlBtn.setAttribute("download", item.pdf);
       dlBtn.textContent = `Tải ${item.pdf} ↓`;
 
