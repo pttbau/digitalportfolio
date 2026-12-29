@@ -213,6 +213,8 @@
       transition: transform .4s var(--out);
     }
     .nav-links a:hover::after { transform: scaleX(1); transform-origin: left center; }
+    .nav-links a.is-active::after { transform: scaleX(1); transform-origin: left center; }
+    .nav-links a.is-active { opacity: 1; font-weight: 700; }
     .host-link { background: none; border: 0; color: inherit; font-size: 13.5px; white-space: nowrap; text-decoration: none; }
     .pill-btn {
       display: flex; align-items: center; gap: 9px; padding: 5px 9px;
@@ -2239,6 +2241,32 @@
       detail.setAttribute("aria-hidden", "true");
       nav.classList.toggle("solid", window.scrollY > window.innerHeight * 0.3);
     }
+
+    // NAV ACTIVE STATE: keep the section links in sync with the visible home sections.
+    (() => {
+      const sectionLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+      const sections = sectionLinks
+        .map(link => document.querySelector(link.getAttribute("href")))
+        .filter(Boolean);
+      const setActive = id => sectionLinks.forEach(link => {
+        const active = link.getAttribute("href") === "#" + id;
+        if (active) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+        link.classList.toggle("is-active", active);
+      });
+      if ("IntersectionObserver" in window && sections.length) {
+        const observer = new IntersectionObserver(entries => {
+          const visible = entries.filter(entry => entry.isIntersecting)
+            .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+          if (visible) setActive(visible.target.id);
+        }, { rootMargin: "-22% 0px -58% 0px", threshold: [0, .15, .35, .6] });
+        sections.forEach(section => observer.observe(section));
+      }
+      sectionLinks.forEach(link => link.addEventListener("click", () => {
+        const id = link.getAttribute("href").slice(1);
+        setActive(id);
+      }));
+    })();
 
     document.getElementById("brandHome").onclick = e => { e.preventDefault(); closeDetail(); window.scrollTo({top:0,behavior:"smooth"}); };
     document.getElementById("crumbHome").onclick = () => { closeDetail(); window.scrollTo({top:0,behavior:"smooth"}); };
