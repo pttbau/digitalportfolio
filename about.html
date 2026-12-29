@@ -11,6 +11,18 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:'Be Vietnam Pro',sans-serif;background:radial-gradient(circle at 8% 8%,rgba(255,255,255,.82),transparent 32%),linear-gradient(135deg,#f8efdf 0%,#f7e6d9 52%,#f5e4dc 100%);overflow-x:hidden}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:linear-gradient(rgba(139,120,93,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(139,120,93,.12) 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(90deg,transparent,#000 65%)}
 .topbar{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:15px clamp(18px,7vw,110px);background:rgba(255,251,245,.78);backdrop-filter:blur(18px);border-bottom:1px solid rgba(36,71,80,.08)}
+.about-nav{position:sticky;top:0;z-index:100;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:10px clamp(16px,4vw,64px);background:rgba(255,251,245,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(74,60,48,.13);color:#29231f}
+.about-nav-left,.about-nav-right,.about-nav-links{display:flex;align-items:center;gap:clamp(10px,1.5vw,22px)}
+.about-logo{font:500 19px 'Playfair Display',serif;text-decoration:none;color:var(--ink);white-space:nowrap}
+.about-nav-divider{height:30px;width:1px;background:var(--line)}
+.about-profile-link,.about-nav-links a,.about-list-link{font-size:12px;font-weight:600;text-decoration:none;color:#51483f;white-space:nowrap;transition:color .2s}
+.about-profile-link:hover,.about-nav-links a:hover,.about-list-link:hover{color:#a47b55}
+.about-nav-links{gap:clamp(12px,2.2vw,32px)}
+.about-nav-links a[aria-current="page"]{color:#9b7955}
+.about-icon-btn{display:inline-flex;align-items:center;gap:8px;padding:5px 9px;border:1px solid rgba(74,60,48,.25);border-radius:9px;color:var(--teal);text-decoration:none;background:rgba(255,255,255,.5)}
+.about-icon-btn img{width:25px;height:25px;border-radius:50%;object-fit:cover;object-position:center top}
+.about-icon-btn span{font-size:15px}
+.back{font-size:12px;font-weight:600;text-decoration:none;color:var(--teal);padding:10px 15px;border:1px solid var(--line);border-radius:999px;transition:transform .3s var(--ease),background .3s}
 .brand{font:500 21px 'Playfair Display',serif;text-decoration:none;color:var(--ink)}.back{font-size:12px;font-weight:600;text-decoration:none;color:var(--teal);padding:10px 15px;border:1px solid var(--line);border-radius:999px;transition:transform .3s var(--ease),background .3s}.back:hover{transform:translateY(-2px);background:#fff}
 main{width:min(1220px,calc(100% - 42px));margin:auto}.intro-hero{min-height:690px;display:grid;grid-template-columns:minmax(360px,.88fr) minmax(0,1.12fr);gap:clamp(24px,4vw,60px);align-items:center;padding:52px 0 68px}
 .profile-card{position:relative;z-index:2;padding:clamp(25px,3vw,38px);border-radius:28px;background:rgba(255,253,248,.83);border:1px solid rgba(255,255,255,.9);box-shadow:0 24px 65px rgba(103,76,54,.12);backdrop-filter:blur(18px)}
@@ -36,13 +48,28 @@ main{width:min(1220px,calc(100% - 42px));margin:auto}.intro-hero{min-height:690p
 footer{text-align:center;padding:0 20px 32px;color:var(--muted);font-size:10px}.reveal{opacity:0;transform:translateY(20px);transition:opacity .75s var(--ease),transform .75s var(--ease)}.reveal.in-view{opacity:1;transform:none}
 @keyframes sway{0%,100%{transform:rotate(var(--tilt,0deg)) translateY(0)}25%{transform:rotate(calc(var(--tilt,0deg) - 1.8deg)) translateY(-3px)}55%{transform:rotate(calc(var(--tilt,0deg) + 2.2deg)) translateY(2px)}78%{transform:rotate(calc(var(--tilt,0deg) - .8deg)) translateY(-1px)}}@keyframes twinkle{0%,100%{opacity:.45;transform:scale(.9) rotate(-8deg)}50%{opacity:1;transform:scale(1.1) rotate(8deg)}}
 @media(max-width:900px){.intro-hero{grid-template-columns:1fr;gap:18px;padding-top:38px}.profile-card{max-width:700px;width:100%;margin:auto}.photo-stage{width:min(700px,100%);height:560px;min-height:560px;margin:0 auto}.goal-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:580px){.topbar{padding:12px 16px}.brand{font-size:17px}.back{font-size:10px;padding:8px 11px}main{width:calc(100% - 28px)}.intro-hero{padding:30px 0 42px}.profile-card{padding:23px 20px;border-radius:22px}.hero-title{font-size:45px}.subline{font-size:12px}.intro-copy{min-height:9.5em;font-size:13px;line-height:1.8}.motto{font-size:15px}.photo-stage{height:440px;min-height:440px;margin-top:2px}.sticker{padding:7px 7px 25px}.sticker figcaption{font-size:11px;bottom:6px;left:7px}.sticker:before{width:45px;height:14px;top:-7px}.sticker-hanoi{width:43%;left:28%;top:23%}.sticker-explore{width:37%;left:0;top:3%}.sticker-hue{width:32%;left:3%;bottom:2%}.sticker-mountain{width:34%;right:0;top:4%}.sticker-hoian{width:37%;right:0;bottom:1%}.scrap-arrow{left:42%;top:10%;width:18%;height:16%}.section{padding:48px 0}.goal-grid,.portfolio-grid{grid-template-columns:1fr}.goal-card{padding:21px}.closing{padding:37px 16px;margin-bottom:48px}}
+@media(max-width:580px){.about-nav{min-height:64px;padding:9px 14px;gap:10px;flex-wrap:wrap}.about-logo{font-size:15px}.about-nav-left{gap:8px}.about-nav-divider{height:23px}.about-profile-link{font-size:10px}.about-nav-links{order:3;width:100%;justify-content:center;gap:16px;padding:5px 0 2px;border-top:1px solid var(--line)}.about-nav-links a,.about-list-link{font-size:10px}.about-nav-right{gap:9px}.about-icon-btn{padding:4px 6px}.about-icon-btn img{width:22px;height:22px}main{width:calc(100% - 28px)}.intro-hero{padding:30px 0 42px}.profile-card{padding:23px 20px;border-radius:22px}.hero-title{font-size:45px}.subline{font-size:12px}.intro-copy{min-height:9.5em;font-size:13px;line-height:1.8}.motto{font-size:15px}.photo-stage{height:440px;min-height:440px;margin-top:2px}.sticker{padding:7px 7px 25px}.sticker figcaption{font-size:11px;bottom:6px;left:7px}.sticker:before{width:45px;height:14px;top:-7px}.sticker-hanoi{width:43%;left:28%;top:23%}.sticker-explore{width:37%;left:0;top:3%}.sticker-hue{width:32%;left:3%;bottom:2%}.sticker-mountain{width:34%;right:0;top:4%}.sticker-hoian{width:37%;right:0;bottom:1%}.scrap-arrow{left:42%;top:10%;width:18%;height:16%}.section{padding:48px 0}.goal-grid,.portfolio-grid{grid-template-columns:1fr}.goal-card{padding:21px}.closing{padding:37px 16px;margin-bottom:48px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.sticker{rotate:var(--tilt,0deg)}}
 @media print{.intro-copy #typed-intro{visibility:hidden}.intro-copy:after{content:attr(aria-label);color:var(--muted)}.typing-caret{display:none!important}.topbar,.card-actions,.closing-actions{display:none!important}body{background:#fff}.intro-hero{min-height:0;padding:20px 0}.photo-stage{min-height:420px}.sticker{animation:none!important;box-shadow:none}.section{break-inside:avoid}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<header class="topbar"><a class="brand" href="/">Thu Trâm · Digital Portfolio</a><a class="back" href="/#top" aria-label="Trở về hành trình chính">← Trở về hành trình</a></header>
+<header class="about-nav" id="aboutNav">
+  <div class="about-nav-left">
+    <a class="about-logo" href="/?skipIntro=1#top">Thu Trâm · 25031726</a>
+    <span class="about-nav-divider" aria-hidden="true"></span>
+    <a class="about-profile-link" href="/#ho-so">Hồ sơ số <span aria-hidden="true">▾</span></a>
+  </div>
+  <nav class="about-nav-links" aria-label="Điều hướng chính">
+    <a href="/about.html" aria-current="page">Giới thiệu</a>
+    <a href="/#stays">Thực hành 1.4–6.4</a>
+    <a href="/#tong-ket">Tổng kết &amp; PDF</a>
+  </nav>
+  <div class="about-nav-right">
+    <a class="about-list-link" href="/#stays">Danh sách 6 bài</a>
+    <a class="about-icon-btn" href="/#ho-so" aria-label="Mở hồ sơ cá nhân"><span aria-hidden="true">☰</span><img src="https://raw.githubusercontent.com/pttbau/digitalportolio/main/assets/1798092574395_2140078482288364474_1812716704907940897_cf32a10cb72c50138a735bcb62cf3d17.jpg" alt=""></a>
+  </div>
+</header>
 <main>
 <section class="intro-hero" id="dau-trang">
 <article class="profile-card reveal"><span class="paperclip" aria-hidden="true"></span><span class="eyebrow">GIỚI THIỆU · MSSV: 25031726</span>
