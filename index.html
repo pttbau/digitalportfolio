@@ -1004,6 +1004,43 @@
     .about-page-link:hover span{transform:translate(3px,-3px)}
     @media(prefers-reduced-motion:reduce){.about-page-link,.about-page-link span{transition:none}.about-page-link:hover{transform:none}}
 
+  
+/* Profile editorial two-column layout and paper-sticker collage */
+.glass-profile.profile-editorial{grid-template-columns:minmax(0,1.22fr) minmax(300px,.78fr);align-items:start;gap:clamp(26px,4vw,54px);padding:clamp(22px,3.2vw,42px);overflow:visible}
+.profile-copy{min-width:0}.profile-eyebrow{display:block;margin-top:10px;color:var(--accent-teal);font-size:10px;letter-spacing:.19em;font-weight:700}
+.profile-name{font-size:clamp(30px,3.4vw,46px);line-height:1.12;margin:10px 0 12px}.profile-name em{font-weight:500;color:var(--accent-orange)}
+.profile-intro{font-size:14px;line-height:1.85;max-width:780px}.profile-intro strong{color:var(--ink)}
+.profile-tags{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 20px}.profile-tags span{display:inline-flex;padding:8px 12px;border:1px solid rgba(255,255,255,.9);border-radius:999px;background:rgba(255,255,255,.58);box-shadow:0 5px 16px rgba(110,60,50,.06);font-size:11px;color:var(--accent-teal);font-weight:600}
+.profile-motto{padding:15px 18px;margin:16px 0 26px;border-left:3px solid var(--accent-orange);border-radius:0 14px 14px 0;background:rgba(255,255,255,.58)}
+.profile-motto span,.profile-section-label{font-size:10px;letter-spacing:.16em;font-weight:800;color:var(--accent-teal)}.profile-motto p{font:italic 21px 'Playfair Display',serif;margin:5px 0 0;color:var(--ink)}
+.profile-goal-section{margin-top:27px}.profile-goal-list{display:grid;gap:10px;margin-top:13px}.profile-goal{display:grid;grid-template-columns:32px 1fr;gap:12px;padding:14px 15px;border:1px solid rgba(255,255,255,.82);border-radius:15px;background:rgba(255,255,255,.46)}
+.profile-goal>span{font:italic 18px 'Playfair Display',serif;color:var(--accent-orange)}.profile-goal h3,.profile-direction-grid h3,.portfolio-purpose-grid h3{font-size:13px;font-weight:700;margin:0 0 4px;color:var(--ink)}
+.profile-goal p,.profile-direction-grid p,.portfolio-purpose-grid p{font-size:12px;line-height:1.7;color:var(--muted);margin:0}
+.profile-direction-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}.profile-direction-grid article{padding:16px;border-radius:15px;background:rgba(255,255,255,.56);border:1px solid rgba(255,255,255,.85)}
+.profile-direction-grid article>span{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#f4e3d8;color:#985b49;margin-bottom:10px}
+.profile-goal-lead{font-size:12px;line-height:1.7;color:var(--muted);margin:8px 0 13px}.portfolio-purpose-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.portfolio-purpose-grid article{padding:15px;border-radius:15px;background:rgba(255,255,255,.64);border:1px solid rgba(255,255,255,.88)}.portfolio-purpose-grid b{display:block;font:italic 21px 'Playfair Display',serif;color:var(--accent-orange);margin-bottom:8px}
+.profile-closing{margin-top:25px;padding:20px;border-radius:18px;text-align:center;background:linear-gradient(135deg,rgba(255,255,255,.74),rgba(250,230,218,.68));border:1px solid rgba(255,255,255,.88)}
+.profile-closing>p{font:italic 17px/1.5 'Playfair Display',serif;margin:0 0 14px;color:var(--ink)}.profile-closing>div{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+.profile-closing a{font-size:11px;font-weight:700;color:var(--accent-teal);text-decoration:none;border:1px solid rgba(36,71,80,.2);background:rgba(255,255,255,.75);border-radius:999px;padding:9px 13px;transition:transform .25s ease,box-shadow .25s ease}.profile-closing a:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(90,60,50,.1)}
+.profile-photo-column{position:sticky;top:calc(var(--nav-h,76px) + 20px);min-width:0;padding:6px 5px 12px}
+.photo-stack-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 6px 12px;color:var(--accent-teal)}.photo-stack-heading span{font-size:10px;letter-spacing:.16em;font-weight:800}.photo-stack-heading i{font:italic 13px 'Playfair Display',serif;color:var(--muted)}
+.sticker-stack{position:relative;display:flex;flex-direction:column;align-items:center;gap:clamp(4px,1vw,10px);padding:4px 0 8px}
+.memory-sticker{--tilt:0deg;position:relative;width:min(88%,330px);margin:0;padding:9px 9px 11px;background:#fff;border:1px solid rgba(255,255,255,.98);outline:1px solid rgba(80,65,55,.12);outline-offset:-4px;box-shadow:0 12px 24px rgba(70,49,43,.16),0 2px 5px rgba(70,49,43,.1);transform:rotate(var(--tilt));transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s ease;isolation:isolate}
+.memory-sticker:after{content:"";position:absolute;inset:-3px;z-index:-1;background:#fff;clip-path:polygon(0 1%,4% 0,8% 1%,12% 0,16% 1%,20% 0,24% 1%,28% 0,32% 1%,36% 0,40% 1%,44% 0,48% 1%,52% 0,56% 1%,60% 0,64% 1%,68% 0,72% 1%,76% 0,80% 1%,84% 0,88% 1%,92% 0,96% 1%,100% 0,99% 5%,100% 10%,99% 15%,100% 20%,99% 25%,100% 30%,99% 35%,100% 40%,99% 45%,100% 50%,99% 55%,100% 60%,99% 65%,100% 70%,99% 75%,100% 80%,99% 85%,100% 90%,99% 95%,100% 100%,96% 99%,92% 100%,88% 99%,84% 100%,80% 99%,76% 100%,72% 99%,68% 100%,64% 99%,60% 100%,56% 99%,52% 100%,48% 99%,44% 100%,40% 99%,36% 100%,32% 99%,28% 100%,24% 99%,20% 100%,16% 99%,12% 100%,8% 99%,4% 100%,0 99%,1% 94%,0 89%,1% 84%,0 79%,1% 74%,0 69%,1% 64%,0 59%,1% 54%,0 49%,1% 44%,0 39%,1% 34%,0 29%,1% 24%,0 19%,1% 14%,0 9%,1% 4%)}
+.memory-sticker img{position:relative;display:block;width:100%;height:clamp(150px,18vw,215px);object-fit:cover;background:#f4eee9}
+.memory-sticker figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:8px 3px 0;color:#30272a}.memory-sticker figcaption b{font:600 17px 'Playfair Display',serif}.memory-sticker figcaption span{font-size:9px;color:#81747a;text-align:right}
+.sticker-tape{position:absolute;z-index:3;top:-8px;left:calc(50% - 27px);width:54px;height:17px;background:rgba(232,205,164,.62);border-left:1px solid rgba(255,255,255,.55);border-right:1px solid rgba(255,255,255,.55);transform:rotate(-4deg);backdrop-filter:blur(2px);clip-path:polygon(0 0,100% 0,96% 100%,4% 92%)}
+.sticker-hanoi{--tilt:-2.2deg;animation:stickerSwayA 8.8s ease-in-out infinite}.sticker-explore{--tilt:2.4deg;animation:stickerSwayB 9.6s ease-in-out infinite}.sticker-hue{--tilt:-1.5deg;animation:stickerSwayC 10.2s ease-in-out infinite}.sticker-hoian{--tilt:2.8deg;animation:stickerSwayB 9.1s ease-in-out infinite reverse}.sticker-mountain{--tilt:-2deg;animation:stickerSwayA 10.6s ease-in-out infinite reverse}
+.memory-sticker:hover,.memory-sticker:focus-within{z-index:8;transform:rotate(0) translateY(-7px) scale(1.035);box-shadow:0 24px 42px rgba(70,49,43,.25),0 7px 12px rgba(70,49,43,.12);animation-play-state:paused}.memory-sticker:active{z-index:9;transform:rotate(0) translateY(-3px) scale(1.015);animation-play-state:paused}
+@keyframes stickerSwayA{0%,100%{transform:rotate(calc(var(--tilt) - .6deg)) translateY(0)}50%{transform:rotate(calc(var(--tilt) + .8deg)) translateY(-2px)}}@keyframes stickerSwayB{0%,100%{transform:rotate(calc(var(--tilt) + .5deg)) translateY(-1px)}50%{transform:rotate(calc(var(--tilt) - .9deg)) translateY(1px)}}@keyframes stickerSwayC{0%,100%{transform:rotate(calc(var(--tilt) - .4deg)) translateY(1px)}50%{transform:rotate(calc(var(--tilt) + .9deg)) translateY(-2px)}}
+.photo-column-note{text-align:center;color:var(--muted);font:italic 14px 'Playfair Display',serif;margin:14px 0 0}
+@media(max-width:1000px){.glass-profile.profile-editorial{grid-template-columns:minmax(0,1fr) minmax(250px,.72fr);gap:22px}.memory-sticker{width:94%}.memory-sticker img{height:180px}}
+@media(max-width:760px){.glass-profile.profile-editorial{grid-template-columns:1fr;gap:22px}.profile-photo-column{position:relative;top:auto;order:2}.sticker-stack{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}.memory-sticker{width:100%;max-width:none}.memory-sticker img{height:clamp(150px,42vw,220px)}.sticker-hanoi,.sticker-hoian{margin-top:8px}.sticker-hue{margin-top:-4px}.sticker-explore{margin-top:14px}.sticker-mountain{grid-column:1/-1;width:min(76%,340px);justify-self:center}.profile-direction-grid,.portfolio-purpose-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.glass-profile.profile-editorial{padding:19px 15px}.profile-name{font-size:32px}.profile-intro{font-size:13px}.profile-tags{gap:6px}.profile-tags span{font-size:10px;padding:7px 9px}.profile-goal{padding:12px 11px}.profile-direction-grid,.portfolio-purpose-grid{grid-template-columns:1fr}.sticker-stack{gap:9px}.memory-sticker{padding:7px 7px 9px}.memory-sticker img{height:155px}.memory-sticker figcaption b{font-size:15px}.memory-sticker figcaption span{font-size:8px}.photo-stack-heading{flex-direction:column;gap:2px}}
+@media(prefers-reduced-motion:reduce){.memory-sticker{animation:none!important;transition:none!important}.memory-sticker:hover,.memory-sticker:active{transform:none;box-shadow:0 12px 24px rgba(70,49,43,.16)}.profile-closing a{transition:none}}
+@media print{.profile-photo-column .memory-sticker{animation:none!important;break-inside:avoid;box-shadow:none!important}.profile-photo-column .memory-sticker:hover{transform:none}.profile-photo-column{position:static}.glass-profile.profile-editorial{display:block;box-shadow:none;backdrop-filter:none}.memory-sticker{break-inside:avoid}}
+
   </style>
 </head>
 <body>
@@ -1166,87 +1203,39 @@
     </section>
 
     <section class="section-shell profile-band" id="ho-so">
-  <div class="glass-profile profile-composition">
-    <div class="profile-story-column">
-      <div class="profile-kicker">HỒ SƠ CÁ NHÂN · VNU1001</div>
-      <div class="profile-id">MSSV: <strong>25031726</strong> <span>·</span> QHX9 · Nhóm 27</div>
-      <h1 class="profile-name">Xin chào, mình là <em>Thu Trâm</em></h1>
-      <p class="profile-bio">Sinh viên ngành <strong>Quản trị Dịch vụ Du lịch và Lữ hành</strong>, Trường Đại học Khoa học Xã hội và Nhân văn – ĐHQGHN (USSH - ĐHQGHN). Portfolio lưu trữ trọn vẹn 6 bài thực hành (1.4–6.4), minh chứng dự án Tour 1 ngày ở Hồ Gươm và định hướng ứng dụng AI có trách nhiệm.</p>
-      <div class="profile-interests">
-        <span class="interest-label">Mình yêu thích</span>
-        <span class="interest-chip">✈️ Du lịch & khám phá</span>
-        <span class="interest-chip">📷 Nhiếp ảnh</span>
-        <span class="interest-chip">🎨 Thiết kế & sáng tạo</span>
-        <span class="interest-chip">🎬 Video & kể chuyện</span>
-        <span class="interest-chip">🎧 Pop / Acoustic</span>
-        <span class="interest-chip">🧩 Game chiến thuật nhẹ</span>
-        <span class="interest-chip">🧩 Công nghệ số</span>
-      </div>
-      <div class="profile-quote-card">
-        <div class="profile-kicker">CHÂM NGÔN SỐNG</div>
-        <div class="profile-quote">“Biết ơn hiện tại, đón nhận tương lai.”</div>
-      </div>
+<div class="glass-profile profile-editorial">
+<div class="profile-copy">
+<div class="profile-kicker">MSSV: 25031726 · VNU1001 (3 tín chỉ)</div>
+<span class="profile-eyebrow">PERSONAL PROFILE · USSH – VNU</span>
+<h1 class="profile-name">Xin chào, mình là <em>Thu Trâm</em></h1>
+<p class="profile-bio profile-intro">Sinh viên ngành <strong>Quản trị Dịch vụ Du lịch và Lữ hành</strong>, Trường Đại học Khoa học Xã hội và Nhân văn – ĐHQGHN (QHX9, Nhóm 27). Mình yêu thích khám phá những địa điểm mới, tìm hiểu trải nghiệm du lịch và cách kể chuyện bằng hình ảnh, nội dung cùng công nghệ số.</p>
+<div class="profile-tags" aria-label="Sở thích"><span>✦ Du lịch & khám phá</span><span>✦ Trải nghiệm văn hóa</span><span>✦ Thiết kế Canva</span><span>✦ Video & kể chuyện</span><span>✦ Công nghệ số & AI</span><span>✦ Âm nhạc</span></div>
+<div class="profile-motto"><span>CHÂM NGÔN SỐNG</span><p>“Biết ơn hiện tại, đón nhận tương lai.”</p></div>
+<div class="profile-goal-section"><div class="profile-section-label">01 · MỤC TIÊU HỌC TẬP</div><div class="profile-goal-list">
+<article class="profile-goal"><span>01</span><div><h3>Làm chủ nền tảng số</h3><p>Xây dựng kỹ năng khai thác, quản trị dữ liệu và ứng dụng công nghệ số bài bản để phục vụ trực tiếp cho học tập, nghiên cứu học thuật.</p></div></article>
+<article class="profile-goal"><span>02</span><div><h3>Ứng dụng AI có trách nhiệm</h3><p>Kết hợp công cụ trí tuệ nhân tạo như trợ lý hỗ trợ tư duy, sáng tạo nội dung; đồng thời giữ vững liêm chính học thuật và kiểm chứng thông tin đa chiều.</p></div></article>
+<article class="profile-goal"><span>03</span><div><h3>Nâng cao ngoại ngữ & chuyên môn</h3><p>Từng bước trau dồi tiếng Anh, hướng tới VSTEP B1–B2, song song với kiến thức chuyên ngành Du lịch để mở rộng cơ hội tiếp cận tài liệu và môi trường làm việc quốc tế.</p></div></article>
+</div></div>
+<div class="profile-goal-section"><div class="profile-section-label">02 · ĐỊNH HƯỚNG PHÁT TRIỂN CÁ NHÂN</div><div class="profile-direction-grid">
+<article><span>↗</span><h3>Du lịch × Truyền thông số</h3><p>Phát triển trong lĩnh vực hỗ trợ truyền thông và dịch vụ du lịch, kết hợp kể chuyện, thẩm mỹ thiết kế (Canva, dựng video, thiết kế web cơ bản) với sự hiểu biết về trải nghiệm khách hàng.</p></article>
+<article><span>↗</span><h3>Học hỏi qua thực tế</h3><p>Thử nghiệm các dự án nhỏ như portfolio cá nhân, tour trải nghiệm và ứng dụng công cụ số vào công việc hằng ngày để rèn tư duy giải quyết vấn đề, làm việc nhóm hiệu quả.</p></article>
+</div></div>
+<div class="profile-goal-section"><div class="profile-section-label">03 · MỤC TIÊU CỦA DIGITAL PORTFOLIO</div><p class="profile-goal-lead">Một cuốn sổ tay số đồng bộ, lưu giữ hành trình học tập và kết nối các sản phẩm thực hành VNU1001.</p><div class="portfolio-purpose-grid">
+<article><b>01</b><h3>Thể hiện kỹ năng số</h3><p>Tổng hợp 6 bài thực hành (1.4–6.4): từ hạ tầng & quản trị tệp, khai thác tri thức, giao tiếp hợp tác số đến sáng tạo nội dung và an toàn thông tin.</p></article>
+<article><b>02</b><h3>Lưu trữ khoa học</h3><p>Hệ thống hóa bài tập, báo cáo, minh chứng dự án Tour 1 ngày ở Hồ Gươm và PDF gốc tại một nơi để dễ tra cứu, tải về, chia sẻ.</p></article>
+<article><b>03</b><h3>Ghi lại trưởng thành</h3><p>Nhìn lại tiến bộ từ kiến thức nền tảng đến khả năng tự thiết kế, triển khai và tối ưu một website portfolio hoàn chỉnh.</p></article>
+<article><b>04</b><h3>Kết nối cơ hội</h3><p>Tạo hồ sơ trực tuyến trực quan để giảng viên, bạn bè và nhà tuyển dụng tương lai hiểu hơn về phong cách làm việc, tư duy thẩm mỹ và tiềm năng.</p></article>
+</div></div>
+<div class="profile-closing"><p>“Mỗi bài học là một điểm dừng chân đáng giá. Cảm ơn bạn đã ghé thăm hành trình này của Trâm!”</p><div><a href="#stays">Khám phá bài thực hành ↗</a><a href="#tong-ket">Tổng kết & PDF ↗</a></div></div>
+</div>
+<aside class="profile-photo-column" aria-label="Ảnh cá nhân và hành trình khám phá"><div class="photo-stack-heading"><span>MY LITTLE MOMENTS</span><i>places · memories · me</i></div><div class="sticker-stack"><figure class="memory-sticker sticker-hanoi"><div class="sticker-tape"></div><img src="https://raw.githubusercontent.com/pttbau/digitalportolio/main/assets/1798092518711_2140078482288364474_1812716704907940897_277f9e0076d4c48a781c92b240ddf90c.jpg" alt="Ảnh cá nhân – Hà Nội"><figcaption><b>Hà Nội</b><span>những ngày đáng nhớ</span></figcaption></figure>
+<figure class="memory-sticker sticker-explore"><div class="sticker-tape"></div><img src="https://raw.githubusercontent.com/pttbau/digitalportolio/main/assets/1798092518724_2140078482288364474_1812716704907940897_e1041029a0f2014fdcdf428f42ec9872.jpg" alt="Ảnh cá nhân – Khám phá"><figcaption><b>Khám phá</b><span>gom nhặt trải nghiệm</span></figcaption></figure>
+<figure class="memory-sticker sticker-hue"><div class="sticker-tape"></div><img src="https://raw.githubusercontent.com/pttbau/digitalportolio/main/assets/1798092574420_2140078482288364474_1812716704907940897_5eb98dd8b595d134d9c0a100addd0bb5.jpg" alt="Ảnh cá nhân – Huế"><figcaption><b>Huế</b><span>một chút dịu dàng</span></figcaption></figure>
+<figure class="memory-sticker sticker-hoian"><div class="sticker-tape"></div><img src="https://raw.githubusercontent.com/pttbau/digitalportolio/main/assets/1798092574435_2140078482288364474_1812716704907940897_fbdd9b320c3334321fd035d9bef6236d.jpg" alt="Ảnh cá nhân – Hội An"><figcaption><b>Hội An</b><span>màu sắc miền di sản</span></figcaption></figure>
+<figure class="memory-sticker sticker-mountain"><div class="sticker-tape"></div><img src="https://raw.githubusercontent.com/pttbau/digitalportolio/main/assets/1798092574449_2140078482288364474_1812716704907940897_467a9562f073a67098c2f477331f0069.jpg" alt="Ảnh cá nhân – Đồi núi"><figcaption><b>Đồi núi</b><span>đi để thấy rộng hơn</span></figcaption></figure></div><p class="photo-column-note">Một vài lát cắt nhỏ trong hành trình của mình ✦</p></aside>
+</div></section>
 
-      <div class="profile-content-section">
-        <div class="profile-section-kicker">01 · MỤC TIÊU HỌC TẬP</div>
-        <div class="profile-goal-list">
-          <article class="profile-goal"><span>01</span><div><h3>Làm chủ nền tảng số</h3><p>Xây dựng kỹ năng khai thác, quản trị dữ liệu và ứng dụng công nghệ số một cách bài bản để phục vụ trực tiếp cho việc học tập, nghiên cứu học thuật.</p></div></article>
-          <article class="profile-goal"><span>02</span><div><h3>Ứng dụng AI có trách nhiệm</h3><p>Biết cách kết hợp các công cụ trí tuệ nhân tạo như một trợ lý hỗ trợ tư duy, sáng tạo nội dung nhưng vẫn giữ vững tính liêm chính học thuật và kiểm chứng thông tin đa chiều.</p></div></article>
-          <article class="profile-goal"><span>03</span><div><h3>Nâng cao năng lực ngoại ngữ & chuyên môn</h3><p>Từng bước trau dồi tiếng Anh (hướng tới mục tiêu VSTEP B1–B2) song song với kiến thức chuyên ngành Du lịch để mở rộng cơ hội tiếp cận tài liệu và môi trường làm việc quốc tế.</p></div></article>
-        </div>
-      </div>
-
-      <div class="profile-content-section">
-        <div class="profile-section-kicker">02 · ĐỊNH HƯỚNG PHÁT TRIỂN CÁ NHÂN</div>
-        <div class="profile-goal-list">
-          <article class="profile-goal"><span>04</span><div><h3>Giao thoa giữa Du lịch và Truyền thông số</h3><p>Hướng tới việc phát triển sự nghiệp trong lĩnh vực hỗ trợ truyền thông và dịch vụ du lịch — nơi mình có thể kết hợp khả năng kể chuyện, thẩm mỹ thiết kế (Canva, dựng video, thiết kế web cơ bản) với sự hiểu biết về trải nghiệm khách hàng.</p></div></article>
-          <article class="profile-goal"><span>05</span><div><h3>Học hỏi qua thực tế</h3><p>Không ngừng thử nghiệm những dự án nhỏ (như xây dựng portfolio cá nhân, thiết kế tour trải nghiệm, ứng dụng công cụ số vào công việc hằng ngày) để rèn luyện tư duy giải quyết vấn đề và làm việc nhóm hiệu quả.</p></div></article>
-        </div>
-      </div>
-
-      <div class="profile-content-section">
-        <div class="profile-section-kicker">03 · MỤC TIÊU CỦA DIGITAL PORTFOLIO</div>
-        <p class="profile-section-intro">Trang Portfolio được xây dựng như một cuốn sổ tay số đồng bộ, hướng tới 4 mục tiêu chính:</p>
-        <div class="portfolio-purpose-grid">
-          <article><span>01</span><h3>Thể hiện kỹ năng số</h3><p>Tổng hợp trọn vẹn năng lực qua 6 bài thực hành (1.4–6.4) của học phần VNU1001 — từ hạ tầng & quản trị tệp, khai thác tri thức, giao tiếp hợp tác số đến sáng tạo nội dung và an toàn thông tin.</p></article>
-          <article><span>02</span><h3>Lưu trữ sản phẩm khoa học</h3><p>Hệ thống hóa toàn bộ bài tập, báo cáo, minh chứng dự án (như dự án <em>Tour 1 ngày ở Hồ Gươm</em>) và tệp PDF gốc ở một nơi duy nhất, giúp dễ dàng tra cứu, tải về và chia sẻ khi cần thiết.</p></article>
-          <article><span>03</span><h3>Ghi lại hành trình trưởng thành</h3><p>Nhìn lại quá trình tiến bộ của bản thân từ những kiến thức nền tảng ban đầu đến khả năng tự thiết kế, triển khai và tối ưu một website portfolio hoàn chỉnh.</p></article>
-          <article><span>04</span><h3>Kết nối & mở rộng cơ hội</h3><p>Tạo dựng một hồ sơ trực tuyến chuyên nghiệp, trực quan để giảng viên, bạn bè hoặc nhà tuyển dụng tương lai có thể nhanh chóng hiểu về phong cách làm việc, tư duy thẩm mỹ và tiềm năng của mình.</p></article>
-        </div>
-      </div>
-
-      <div class="profile-closing">
-        <p>“Mỗi bài học là một điểm dừng chân đáng giá. Cảm ơn bạn đã ghé thăm hành trình này của Trâm!”</p>
-        <div class="profile-closing-actions">
-          <a href="#stays" class="profile-action primary">Khám phá bài thực hành <span>↗</span></a>
-          <a href="#tong-ket" class="profile-action">Tổng kết & PDF <span>↗</span></a>
-        </div>
-      </div>
-    </div>
-
-    <aside class="profile-photo-column" aria-label="Album ảnh cá nhân">
-      <div class="photo-collage-heading"><span>MY LITTLE JOURNAL</span><i>places & moments</i></div>
-      <div class="photo-sticker photo-sticker-hanoi">
-        <span class="washi-tape"></span><img src="/assets/1798092518711_2140078482288364474_1812716704907940897_277f9e0076d4c48a781c92b240ddf90c.jpg" alt="Khoảnh khắc tại Hà Nội"><span class="sticker-caption">Hà Nội · những ngày đáng nhớ</span>
-      </div>
-      <div class="photo-sticker photo-sticker-discover">
-        <span class="washi-tape"></span><img src="/assets/1798092518724_2140078482288364474_1812716704907940897_e1041029a0f2014fdcdf428f42ec9872.jpg" alt="Một chuyến đi khám phá"><span class="sticker-caption">Khám phá · đi để thấy</span>
-      </div>
-      <div class="photo-sticker photo-sticker-hue">
-        <span class="washi-tape"></span><img src="/assets/1798092574395_2140078482288364474_1812716704907940897_cf32a10cb72c50138a735bcb62cf3d17.jpg" alt="Kỷ niệm ở Huế"><span class="sticker-caption">Huế · một thoáng dịu dàng</span>
-      </div>
-      <div class="photo-sticker photo-sticker-hoian">
-        <span class="washi-tape"></span><img src="/assets/1798092574420_2140078482288364474_1812716704907940897_5eb98dd8b595d134d9c0a100addd0bb5.jpg" alt="Kỷ niệm tại Hội An"><span class="sticker-caption">Hội An · sắc màu phố Hội</span>
-      </div>
-      <div class="photo-sticker photo-sticker-hills">
-        <span class="washi-tape"></span><img src="/assets/1798092574435_2140078482288364474_1812716704907940897_fbdd9b320c3334321fd035d9bef6236d.jpg" alt="Khung cảnh đồi núi trong chuyến đi"><span class="sticker-caption">Đồi núi · chạm vào bình yên</span>
-      </div>
-      <div class="collage-note">collecting little moments ✦</div>
-    </aside>
-  </div>
-</section>
-
-    <section class="section-shell stays" id="stays">
+<section class="section-shell stays" id="stays">
       <div class="stays-head">
         <h2>Danh mục Thực hành VNU1001</h2>
         <div class="head-actions">
