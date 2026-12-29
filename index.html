@@ -1631,6 +1631,12 @@
       const intro = document.getElementById("reverieIntro");
       const skipBtn = document.getElementById("skipIntroBtn");
       const hero = document.getElementById("hero");
+      const skipIntro = new URLSearchParams(window.location.search).get("skipIntro") === "1";
+      if (skipIntro) {
+        if (intro) intro.classList.add("done");
+        if (hero) hero.classList.add("ready");
+        return;
+      }
       const introVideo = intro ? intro.querySelector("video") : null;
       const isReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       let closed = false;
