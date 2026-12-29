@@ -743,10 +743,21 @@
         background: #fffdf8 !important; break-inside: avoid; page-break-inside: avoid;
       }
       .pr-about-photo img {
-        display: block; width: 100%; height: 145px; object-fit: contain;
+        display: block; width: 100%; height: 145px; object-fit: cover; object-position: center 42%;
         background: #fff !important; print-color-adjust: exact !important;
         -webkit-print-color-adjust: exact !important;
       }
+      .pr-about-detail { margin: 14px 0 18px; break-inside: auto; page-break-inside: auto; }
+      .pr-about-detail-head { margin: 0 0 9px; padding: 0 0 7px; border-bottom: 1px solid #e6d8c8; }
+      .pr-about-detail-head small { display:block; color:#9b7955; font-size:9px; font-weight:700; letter-spacing:1px; }
+      .pr-about-detail-head h3 { margin:4px 0; font: bold 17px 'Playfair Display',serif; color:#302923 !important; }
+      .pr-about-detail-head p { margin:0; color:#71665d !important; font-size:10.5px; line-height:1.55; }
+      .pr-about-card-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+      .pr-about-detail-card { padding:9px 10px; border:1px solid #e7d7cc; border-radius:8px; background:#fffdf8 !important; break-inside:avoid; page-break-inside:avoid; }
+      .pr-about-detail-card b { display:block; margin-bottom:4px; color:#244750 !important; font-size:11px; }
+      .pr-about-detail-card p { margin:0; color:#51483f !important; font-size:10px; line-height:1.55; }
+      .pr-about-closing { margin:12px 0 18px; padding:14px; border:1px solid #e7d7cc; border-radius:10px; background:#fdf6f1 !important; text-align:center; }
+      .pr-about-closing p { margin:0; font:italic 14px 'Playfair Display',serif; color:#79654f !important; line-height:1.55; }
       .pr-about-photo figcaption {
         padding: 5px 2px 1px; text-align: center; font-size: 10px;
         color: #5c5156 !important; font-family: 'Playfair Display', serif;
@@ -2041,7 +2052,7 @@
           <div class="pr-about-copy">
             <p><strong>Phạm Thu Trâm</strong> · Ngành Quản trị Dịch vụ Du lịch và Lữ hành · Trường Đại học Khoa học Xã hội và Nhân văn – ĐHQGHN (QHX9, Nhóm 27).</p>
             <p>“Biết ơn hiện tại, đón nhận tương lai.”</p>
-            <p>Mình yêu thích du lịch, khám phá những điều mới mẻ và lưu giữ kỷ niệm qua nhiếp ảnh. Lúc rảnh, mình thường thiết kế sáng tạo, thư giãn với nhạc Pop / Acoustic hay rèn tư duy qua vài ván game chiến thuật. Mình cũng luôn hứng thú tìm hiểu cách công nghệ &amp; AI giúp việc học tập và sáng tạo trở nên hiệu quả hơn.</p>
+            <p>Với mình, mỗi chuyến đi là một câu chuyện đáng nhớ và nhiếp ảnh là cách mình cất giữ nó. Khi trở về với nhịp sống thường ngày, mình tìm niềm vui ở những thiết kế sáng tạo nhỏ, giai điệu nhạc dịu nhẹ, vài ván game chiến thuật đổi gió — và cả việc khám phá cách công nghệ, AI giúp mình học tập, làm việc hiệu quả hơn mỗi ngày.</p>
             <div class="pr-about-tags">
               <span>✦ Du lịch &amp; khám phá</span><span>📷 Nhiếp ảnh</span><span>🎨 Thiết kế sáng tạo</span>
               <span>🎧 Pop / Acoustic</span><span>♟ Game chiến thuật</span><span>💡 Công nghệ &amp; AI</span>
@@ -2055,6 +2066,47 @@
             <figure class="pr-about-photo"><img src="/assets/h%E1%BB%99i%20an.jpg" alt="Khoảnh khắc tại Hội An" /><figcaption>Hội An 🏮</figcaption></figure>
           </div>
         </div>
+
+        <div class="pr-section pr-about-detail">
+          <div class="pr-about-detail-head">
+            <small>01 · MỤC TIÊU HỌC TẬP</small>
+            <h3>Học chủ động, phát triển từng ngày.</h3>
+            <p>Mình muốn xây dựng nền tảng vững chắc, biết chọn công cụ phù hợp và vận dụng kiến thức vào những tình huống học tập, thực tế.</p>
+          </div>
+          <div class="pr-about-card-grid">
+            <article class="pr-about-detail-card"><b>01 · Làm chủ nền tảng số</b><p>Xây dựng kỹ năng khai thác, quản trị dữ liệu và ứng dụng công nghệ số một cách bài bản để phục vụ trực tiếp cho việc học tập, nghiên cứu học thuật.</p></article>
+            <article class="pr-about-detail-card"><b>02 · Ứng dụng AI có trách nhiệm</b><p>Biết cách kết hợp các công cụ trí tuệ nhân tạo như một trợ lý hỗ trợ tư duy, sáng tạo nội dung nhưng vẫn giữ vững tính liêm chính học thuật và kiểm chứng thông tin đa chiều.</p></article>
+            <article class="pr-about-detail-card"><b>03 · Nâng cao ngoại ngữ &amp; chuyên môn</b><p>Từng bước trau dồi tiếng Anh (hướng tới mục tiêu VSTEP B1–B2) song song với kiến thức chuyên ngành Du lịch để mở rộng cơ hội tiếp cận tài liệu và môi trường làm việc quốc tế.</p></article>
+            <article class="pr-about-detail-card"><b>04 · Học hỏi qua thực tế</b><p>Không ngừng thử nghiệm các dự án nhỏ như portfolio cá nhân, thiết kế tour trải nghiệm và ứng dụng công cụ số vào công việc hằng ngày để rèn luyện tư duy giải quyết vấn đề, làm việc nhóm.</p></article>
+          </div>
+        </div>
+
+        <div class="pr-section pr-about-detail">
+          <div class="pr-about-detail-head">
+            <small>02 · ĐỊNH HƯỚNG PHÁT TRIỂN CÁ NHÂN</small>
+            <h3>Giao thoa giữa Du lịch và Truyền thông số.</h3>
+            <p>Mình hướng tới việc phát triển trong lĩnh vực hỗ trợ truyền thông và dịch vụ du lịch — nơi có thể kết hợp khả năng kể chuyện, thẩm mỹ thiết kế với sự thấu hiểu trải nghiệm khách hàng.</p>
+          </div>
+          <div class="pr-about-card-grid">
+            <article class="pr-about-detail-card"><b>A · Kể chuyện bằng trải nghiệm</b><p>Phát triển khả năng quan sát, chọn lọc chi tiết và kể lại câu chuyện điểm đến qua nội dung, hình ảnh và góc nhìn của người làm du lịch.</p></article>
+            <article class="pr-about-detail-card"><b>B · Kết hợp công cụ sáng tạo</b><p>Tiếp tục rèn luyện Canva, dựng video và thiết kế web cơ bản để tạo ra sản phẩm truyền thông trực quan, dễ tiếp cận và có mục đích rõ ràng.</p></article>
+          </div>
+        </div>
+
+        <div class="pr-section pr-about-detail">
+          <div class="pr-about-detail-head">
+            <small>03 · MỤC TIÊU DIGITAL PORTFOLIO</small>
+            <h3>Một cuốn sổ tay số, bốn mục tiêu.</h3>
+            <p>Portfolio được xây dựng để kết nối bài học, sản phẩm và những bước tiến trong quá trình học tập.</p>
+          </div>
+          <div class="pr-about-card-grid">
+            <article class="pr-about-detail-card"><b>Thể hiện kỹ năng số đã học</b><p>Tổng hợp năng lực qua 6 bài thực hành (1.4–6.4) của học phần VNU1001 — từ hạ tầng và quản trị tệp, khai thác tri thức, giao tiếp hợp tác số đến sáng tạo nội dung và an toàn thông tin.</p></article>
+            <article class="pr-about-detail-card"><b>Lưu trữ sản phẩm khoa học</b><p>Hệ thống hóa bài tập, báo cáo, minh chứng dự án (như Tour 1 ngày ở Hồ Gươm) và tệp PDF gốc tại một nơi để dễ tra cứu, tải về và chia sẻ.</p></article>
+            <article class="pr-about-detail-card"><b>Ghi lại hành trình trưởng thành</b><p>Nhìn lại quá trình tiến bộ từ kiến thức nền tảng đến khả năng tự thiết kế, triển khai và tối ưu một website portfolio hoàn chỉnh.</p></article>
+            <article class="pr-about-detail-card"><b>Kết nối &amp; mở rộng cơ hội</b><p>Tạo dựng hồ sơ trực tuyến trực quan để giảng viên, bạn bè và nhà tuyển dụng tương lai hiểu hơn về phong cách làm việc, tư duy thẩm mỹ và tiềm năng của mình.</p></article>
+          </div>
+        </div>
+        <div class="pr-about-closing"><p>“Mỗi bài học là một điểm dừng chân đáng giá.<br/>Cảm ơn bạn đã ghé thăm hành trình này của Trâm!”</p></div>
 
         <div class="pr-section">
           <h2 class="pr-sec-title">I. Tổng quan Danh mục Thực hành (${lessonsToPrint.length} bài)</h2>
