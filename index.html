@@ -941,7 +941,14 @@
       .summary-evidence .evidence-strip { gap:7px; }
       .summary-block-title { font-size:20px; }
     }
-</style>
+
+    .about-page-link{display:inline-flex;align-items:center;gap:12px;margin-top:18px;padding:11px 16px;border:1px solid rgba(29,60,69,.22);border-radius:999px;color:var(--accent-teal);background:rgba(255,255,255,.62);font-size:12.5px;font-weight:600;text-decoration:none;transition:transform .35s var(--out),background .35s ease,box-shadow .35s ease}
+    .about-page-link span{font-size:17px;transition:transform .35s var(--out)}
+    .about-page-link:hover{transform:translateY(-3px);background:#fff;box-shadow:0 12px 28px rgba(70,45,40,.12)}
+    .about-page-link:hover span{transform:translate(3px,-3px)}
+    @media(prefers-reduced-motion:reduce){.about-page-link,.about-page-link span{transition:none}.about-page-link:hover{transform:none}}
+
+  </style>
 </head>
 <body>
   <div class="cursor" id="cursor"></div>
@@ -990,7 +997,7 @@
       <button class="visitors-btn" type="button" onclick="closeDetail(); document.getElementById('ho-so').scrollIntoView({behavior:'smooth'})">Hồ sơ số ▾</button>
     </div>
     <ul class="nav-links">
-      <li><a href="#ho-so" onclick="closeDetail()">Giới thiệu</a></li>
+      <li><a href="/about.html">Giới thiệu</a></li>
       <li><a href="#stays" onclick="closeDetail()">Thực hành 1.4–6.4</a></li>
       <li><a href="#tong-ket" onclick="closeDetail()">Tổng kết &amp; PDF</a></li>
     </ul>
@@ -1113,6 +1120,7 @@
           <p class="profile-bio">
             Sinh viên ngành Quản trị Dịch vụ Du lịch và Lữ hành, Trường Đại học Khoa học Xã hội và Nhân văn – ĐHQGHN (QHX9, Nhóm 27). Portfolio lưu trữ trọn vẹn 6 bài thực hành (1.4–6.4), minh chứng dự án Tour 1 ngày ở Hồ Gươm và định hướng ứng dụng AI có trách nhiệm.
           </p>
+          <a class="about-page-link" href="/about.html">Khám phá câu chuyện của tôi <span aria-hidden="true">↗</span></a>
         </div>
         <div class="profile-quote-card">
           <div class="profile-kicker">Châm ngôn sống</div>
