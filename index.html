@@ -1633,7 +1633,18 @@
       const intro = document.getElementById("reverieIntro");
       const skipBtn = document.getElementById("skipIntroBtn");
       const hero = document.getElementById("hero");
-      const skipIntro = Boolean(window.location.hash && window.location.hash !== "#top");
+      const navigationEntry = performance.getEntriesByType("navigation")[0];
+      const isPageReload = navigationEntry && navigationEntry.type === "reload";
+      const hasSectionHash = Boolean(window.location.hash && window.location.hash !== "#top");
+
+      // A manual refresh always restarts the journey from the intro, even if
+      // the previous URL contained a section hash.
+      if (isPageReload && hasSectionHash) {
+        window.history.replaceState(null, "", window.location.pathname + window.location.search);
+        window.scrollTo(0, 0);
+      }
+
+      const skipIntro = hasSectionHash && !isPageReload;
       if (skipIntro) {
         if (intro) intro.classList.add("done");
         if (hero) hero.classList.add("ready");
