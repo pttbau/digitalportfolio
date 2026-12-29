@@ -721,6 +721,36 @@
         border: 2px solid #f7d9c6;
         break-inside: avoid; page-break-inside: avoid;
       }
+      .pr-about-section { margin: 14px 0 18px; }
+      .pr-about-copy {
+        background: #fffdf8 !important; border: 1px solid #e7d7cc; border-radius: 12px;
+        padding: 12px 14px; margin-bottom: 10px; color: #302923 !important;
+        break-inside: avoid; page-break-inside: avoid;
+      }
+      .pr-about-copy p { margin: 0 0 8px; font-size: 11.8px; line-height: 1.6; }
+      .pr-about-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+      .pr-about-tags span {
+        display: inline-block; padding: 4px 8px; border-radius: 999px;
+        background: #eee6d9 !important; border: 1px solid #d9cbb7;
+        color: #5f5140 !important; font-size: 10px;
+      }
+      .pr-about-gallery {
+        display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px;
+        margin: 10px 0 14px;
+      }
+      .pr-about-photo {
+        margin: 0; padding: 6px; border: 1px solid #e2d8cc; border-radius: 9px;
+        background: #fffdf8 !important; break-inside: avoid; page-break-inside: avoid;
+      }
+      .pr-about-photo img {
+        display: block; width: 100%; height: 145px; object-fit: contain;
+        background: #fff !important; print-color-adjust: exact !important;
+        -webkit-print-color-adjust: exact !important;
+      }
+      .pr-about-photo figcaption {
+        padding: 5px 2px 1px; text-align: center; font-size: 10px;
+        color: #5c5156 !important; font-family: 'Playfair Display', serif;
+      }
       .pr-quote-box {
         background: #fdf6f1 !important; border-left: 3.5px solid #f39419; border-radius: 8px;
         padding: 10px 12px; font-size: 11.5px;
@@ -1779,9 +1809,32 @@
     let filterScope = "all", filterCourse = "all", filterFormat = "detail";
     function closePops() { document.querySelectorAll(".popover").forEach(p => p.classList.remove("open")); }
 
-    function triggerFullPrintExport() {
+    let syncedPrintReportPrepared = false;
+
+    async function waitForPrintImages(root) {
+      const images = [...root.querySelectorAll("img")];
+      await Promise.all(images.map(img => {
+        if (img.complete) return img.decode ? img.decode().catch(() => {}) : Promise.resolve();
+        return new Promise(resolve => {
+          const finish = () => resolve();
+          img.addEventListener("load", finish, { once: true });
+          img.addEventListener("error", finish, { once: true });
+          window.setTimeout(finish, 12000);
+        });
+      }));
+      return images.filter(img => !img.complete || img.naturalWidth === 0);
+    }
+
+    async function triggerFullPrintExport() {
       closeDetail();
       buildSyncedPrintReport(true);
+      const report = document.getElementById("printPrintPortfolio");
+      const failedImages = await waitForPrintImages(report);
+      if (failedImages.length) {
+        console.error("PDF export stopped: images failed to load.", failedImages.map(img => img.currentSrc || img.src));
+        alert("Chưa thể xuất PDF vì có " + failedImages.length + " ảnh chưa tải được. Vui lòng tải lại trang và thử lại.");
+        return;
+      }
       window.print();
     }
 
@@ -1983,6 +2036,26 @@
           </div>
         </div>
 
+        <div class="pr-section pr-about-section">
+          <h2 class="pr-sec-title">Giới thiệu · About</h2>
+          <div class="pr-about-copy">
+            <p><strong>Phạm Thu Trâm</strong> · Ngành Quản trị Dịch vụ Du lịch và Lữ hành · Trường Đại học Khoa học Xã hội và Nhân văn – ĐHQGHN (QHX9, Nhóm 27).</p>
+            <p>“Biết ơn hiện tại, đón nhận tương lai.”</p>
+            <p>Mình yêu thích du lịch, khám phá những điều mới mẻ và lưu giữ kỷ niệm qua nhiếp ảnh. Lúc rảnh, mình thường thiết kế sáng tạo, thư giãn với nhạc Pop / Acoustic hay rèn tư duy qua vài ván game chiến thuật. Mình cũng luôn hứng thú tìm hiểu cách công nghệ &amp; AI giúp việc học tập và sáng tạo trở nên hiệu quả hơn.</p>
+            <div class="pr-about-tags">
+              <span>✦ Du lịch &amp; khám phá</span><span>📷 Nhiếp ảnh</span><span>🎨 Thiết kế sáng tạo</span>
+              <span>🎧 Pop / Acoustic</span><span>♟ Game chiến thuật</span><span>💡 Công nghệ &amp; AI</span>
+            </div>
+          </div>
+          <div class="pr-about-gallery">
+            <figure class="pr-about-photo"><img src="/assets/mu%C3%B4n%20s%E1%BA%AFc%20VN-%20h%C3%A0%20n%C3%B4iij.jpg" alt="Khoảnh khắc tại Hà Nội" /><figcaption>Hà Nội ✨</figcaption></figure>
+            <figure class="pr-about-photo"><img src="/assets/r%E1%BB%ABng%20d%E1%BB%ABa%20b%E1%BA%A3y%20m%E1%BA%ABu.jpg" alt="Một chuyến đi khám phá tại Rừng dừa" /><figcaption>Rừng dừa 🛶</figcaption></figure>
+            <figure class="pr-about-photo"><img src="/assets/hu%E1%BA%BF.jpg" alt="Kỷ niệm ở Huế" /><figcaption>Huế 🌿</figcaption></figure>
+            <figure class="pr-about-photo"><img src="/assets/thung%20l%C5%A9ng%20tr%C3%A2u-%20h%C3%B2a%20b%C3%ACnh.jpg" alt="Khung cảnh Hòa Bình" /><figcaption>Hòa Bình ⛰</figcaption></figure>
+            <figure class="pr-about-photo"><img src="/assets/h%E1%BB%99i%20an.jpg" alt="Khoảnh khắc tại Hội An" /><figcaption>Hội An 🏮</figcaption></figure>
+          </div>
+        </div>
+
         <div class="pr-section">
           <h2 class="pr-sec-title">I. Tổng quan Danh mục Thực hành (${lessonsToPrint.length} bài)</h2>
           <div class="pr-gallery-6">${galleryHtml}</div>
@@ -2014,13 +2087,17 @@
           <span>Nguồn: ${currentUrl}</span>
         </div>
       `;
+      syncedPrintReportPrepared = true;
     }
 
     document.getElementById("exportSyncedPdfBtn").onclick = () => {
       triggerFullPrintExport();
     };
     window.addEventListener("beforeprint", () => {
-      buildSyncedPrintReport(true);
+      if (!syncedPrintReportPrepared) buildSyncedPrintReport(true);
+    });
+    window.addEventListener("afterprint", () => {
+      syncedPrintReportPrepared = false;
     });
 
     // DETAIL VIEW
