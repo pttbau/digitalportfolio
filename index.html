@@ -1030,15 +1030,15 @@
     <div class="nav-left">
       <a class="logo" href="#top" id="brandHome">Thu Trâm · 25031726</a>
       <div class="divider"></div>
-      <a class="visitors-btn" href="#ho-so" onclick="closeDetail()">Hồ sơ</a>
+      <button class="visitors-btn" type="button" onclick="closeDetail(); document.getElementById('ho-so').scrollIntoView({behavior:'smooth'})">Hồ sơ số ▾</button>
     </div>
     <ul class="nav-links">
       <li><a href="/about.html">Giới thiệu</a></li>
-      <li><a href="#stays" onclick="closeDetail()">Dự án</a></li>
+      <li><a href="#stays" onclick="closeDetail()">Thực hành 1.4–6.4</a></li>
       <li><a href="#tong-ket" onclick="closeDetail()">Tổng kết</a></li>
     </ul>
     <div class="nav-right">
-      <a class="host-link" href="#top">Trang chủ</a>
+      <a class="host-link" href="#stays" onclick="closeDetail()">Danh sách 6 bài</a>
       <button class="pill-btn" type="button" aria-label="Hồ sơ cá nhân" onclick="closeDetail(); document.getElementById('ho-so').scrollIntoView({behavior:'smooth'})">
         <span>☰</span>
         <img class="nav-avatar" src="https://raw.githubusercontent.com/pttbau/digitalportolio/main/assets/1798092574395_2140078482288364474_1812716704907940897_cf32a10cb72c50138a735bcb62cf3d17.jpg" alt="Phạm Thu Trâm" />
